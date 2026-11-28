@@ -14918,10 +14918,21 @@ program.
     pack as `source_pack.txt` next to the script. It runs on a laptop with
     Ollama ([Module 1, Lab A](https://tyson-swetnam.github.io/AI-Automation-and-Agents/modules/module-1/activities/index.md)) or in an
     Ollama app in the CyVerse Discovery Environment. Set `MODEL` to a model
-    you have pulled, for example `MODEL=llama3.2:3b python hazard_agent.py`.
-    The loop logic was tested against a mock of Ollama's `/api/chat` (a
-    checker that answers REVISE, then PASS, and one that echoes both
-    options); it has not yet been run against a live model.
+    you have pulled, for example `ollama pull llama3.2:3b`, then
+    `MODEL=llama3.2:3b python hazard_agent.py`. If `ollama list` says it
+    cannot connect, start the server first with `ollama serve &`.
+
+    This exact script and source pack were run on 2026-11-28 with
+    `llama3.2:3b` in the CyVerse MESA VS Code app. On a GPU (an NVIDIA A16)
+    the whole run took about four and a half minutes, seven model calls. On
+    the four-core CPU version each call took four to five minutes, so a full
+    run would take about half an hour: start it, then work through the chat
+    version while it runs. The 3B checker never answered PASS, so the
+    program stopped after three rounds and handed the draft back. Its final
+    table turned InSight's end value of ~500 Wh/sol into "1,800 Wh/sol"
+    (mixing up 1.8 MJ and Wh), and the checker missed that while flagging
+    correct values as "not in source pack". A small model is a weak
+    checker. That is why the last step is a person opening the sources.
 
     ```python
     """A small agent loop: draft a Mars hazard table, check it against the source pack, revise.
@@ -17661,6 +17672,10 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 ---8<--- https://tyson-swetnam.github.io/AI-Automation-and-Agents/log/
 
 # Documentation update log
+
+## 2026-11-28
+
+* **Note**: Ran the stretch-goal script on the [Agentic AI for Engineering Research](https://tyson-swetnam.github.io/AI-Automation-and-Agents/guest-lectures/agentic-ai-for-engineering-research/index.md) page against a live model for the first time: the script and source pack were taken from the page itself and run with `llama3.2:3b` in the CyVerse MESA VS Code app. It ran end to end (about 4.5 minutes for seven calls on an NVIDIA A16; four to five minutes per call on the CPU version). The 3B checker never returned PASS, so the loop stopped after three rounds as designed, and its final table misquoted one source value that the checker missed. The page now reports this result in place of the earlier mock-only test, and the code-loop speaker notes use it as the example.
 
 ## 2026-11-27
 
